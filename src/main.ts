@@ -957,10 +957,14 @@ class AxisIntercomMixin implements Intercom, Settings {
                 'A speaker test is currently running.'
             );
 
-        if (this.session) {
-            this.closeSession(
-                this.session,
-                'Replaced by new talkback session'
+        if (this.session && !this.session.closed) {
+
+            this.warn(
+                'Talkback request rejected: another session is active.'
+            );
+
+            throw new Error(
+                'AXIS speaker is busy.'
             );
         }
 
