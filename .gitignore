@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+backups/
+*.log
+*.zip
+*.tgz
+*.tar.gz
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.pfx
